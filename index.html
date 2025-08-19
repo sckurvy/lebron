@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeBron Brainrot Clicker</title>
+  <style>
+    :root {
+      --bg1: #ff00ff;
+      --bg2: #00ffff;
+      --card: rgba(0,0,0,0.45);
+      --text: #fff;
+      --accent: gold;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 10%, var(--bg1), transparent),
+                  radial-gradient(1000px 700px at 80% 20%, var(--bg2), #141414);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header {
+      text-align: center;
+      padding: 20px 12px 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 5vw, 44px);
+      text-shadow: 0 6px 16px rgba(0,0,0,.5);
+    }
+    .subtitle { opacity: .9; font-size: 14px; }
+
+    .wrap {
+      display: grid;
+      gap: 16px;
+      padding: 16px;
+      grid-template-columns: 1.1fr 1fr;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px){ .wrap { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .stat {
+      background: rgba(255,255,255,.08);
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    #clickArea { text-align: center; position: relative; overflow: hidden; }
+    #lebronBtn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #222;
+      padding: 18px 28px;
+      font-size: clamp(18px, 3.5vw, 28px);
+      border-radius: 22px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0,0,0,.4);
+      transition: transform .05s ease, filter .2s ease;
+    }
+    #lebronBtn:active { transform: translateY(2px) scale(.98); filter: brightness(0.95); }
+
+    .pop {
+      position: absolute;
+      pointer-events: none;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0,0,0,.6);
+      animation: floatUp 900ms ease-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      80% { opacity: .9; }
+      100% { transform: translate(-50%, -120px) scale(1.1) rotate(-2deg); opacity: 0; }
+    }
+
+    .shop {
+      display: grid;
+      gap: 10px;
+      max-height: 60vh;
+      overflow: auto;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+    .item:hover { background: rgba(255,255,255,.12); }
+    .item h3 { margin: 0; font-size: 16px; }
+    .muted { opacity: .85; font-size: 12px; }
+    .pill {
+      background: rgba(0,0,0,.5);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .footer { text-align: center; padding: 16px; opacity: .85; font-size: 12px; }
+    .btn {
+      appearance: none; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
+      color: white; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏀 LeBron Brainrot Clicker 🧠</h1>
+    <div class="subtitle">Click for <strong>LePoints</strong>. Buy upgrades. Ascend to peak brainrot.</div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="clickPanel">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <div>LePoints: <strong id="score">0</strong></div>
+        <div class="row">
+          <button class="btn" id="saveBtn">Save</button>
+          <button class="btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">Per Click<br><span id="perClick">1</span></div>
+        <div class="stat">Per Second<br><span id="perSecond">0</span></div>
+        <div class="stat">Upgrades Owned<br><span id="owned">0</span></div>
+      </div>
+      <div id="clickArea" style="margin: 18px 0 6px;">
+        <button id="lebronBtn">Click LeBron 👑</button>
+      </div>
+      <div class="muted">Tip: buy passive income first, then mega click boosts. Stay delulu (with solulu).</div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 8px; font-size:20px;">Shop</h2>
+      <div class="shop" id="shop"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with 🧠 brainrot energy. Auto‑saves every 10s.</footer>
+
+  <script>
+    // --- Game State ---
+    const state = {
+      score: 0,
+      perClick: 1,
+      perSecond: 0,
+      upgrades: [
+        { id: 'page1', name: '📖 Page 1 LeBook', baseCost: 25, owned: 0, clickBoost: 1, desc: 'LeBron reading the same page forever.' },
+        { id: 'taco', name: '🌮 Taco Tuesday', baseCost: 120, owned: 0, perSec: 2, desc: 'It is Tuesday every day now.' },
+        { id: 'legm', name: '🎮 LeGM', baseCost: 360, owned: 0, clickBoost: 5, desc: 'Trades teammates for LePoints.' },
+        { id: 'lemickey', name: '🏆 LeMickey Ring', baseCost: 1200, owned: 0, perSec: 10, desc: 'Bubble buff = more LP.' },
+        { id: 'skibidi', name: '🚽 Skibidi LeBron', baseCost: 6000, owned: 0, perSec: 50, desc: 'Toilet edits farm points.' },
+        { id: 'lecap', name: '🧢 LeCap', baseCost: 16000, owned: 0, clickBoost: 20, desc: 'Questionable quotes, undeniable gains.' },
+        { id: 'lecry', name: '😭 LeCry Excuses', baseCost: 52000, owned: 0, perSec: 200, desc: 'Tiny violins, huge LP.' },
+        { id: 'sigma', name: '😈 Sigma LeBron', baseCost: 210000, owned: 0, perSec: 1000, clickBoost: 50, desc: 'Bateman aura unlocked.' },
+        { id: 'delulu', name: '🌌 Delulu no Solulu', baseCost: 1100000, owned: 0, perSec: 5000, desc: 'Transcend the timeline.' }
+      ]
+    };
+
+    const MEME_WORDS = [
+      '+GYATT', '+RIZZ', '+FANUM TAX', '+SKIBIDI', '+LEDRIP', '+OHIO', '+W', '+SIGMA', '+HEM', '+MOG', '+GOOFY AHH', '+LECAP'
+    ];
+
+    // --- Helpers ---
+    const el = (id) => document.getElementById(id);
+    const fmt = (n) => {
+      if (n < 1000) return Math.floor(n);
+      const units = ['K','M','B','T','Q'];
+      let u = -1; let num = n;
+      while (num >= 1000 && u < units.length-1) { num /= 1000; u++; }
+      return num.toFixed(num < 10 ? 2 : num < 100 ? 1 : 0) + units[u];
+    };
+    const costFor = (u) => Math.floor(u.baseCost * Math.pow(1.5, u.owned));
+
+    // --- UI Refs ---
+    const scoreEl = el('score');
+    const perClickEl = el('perClick');
+    const perSecondEl = el('perSecond');
+    const ownedEl = el('owned');
+    const shopEl = el('shop');
+    const buttonEl = el('lebronBtn');
+    const clickArea = el('clickArea');
+
+    // --- Rendering ---
+    function renderStats(){
+      scoreEl.textContent = fmt(state.score);
+      perClickEl.textContent = fmt(state.perClick);
+      perSecondEl.textContent = fmt(state.perSecond);
+      ownedEl.textContent = state.upgrades.reduce((a,u)=>a+u.owned,0);
+    }
+
+    function renderShop(){
+      shopEl.innerHTML = '';
+      state.upgrades.forEach(u => {
+        const cost = costFor(u);
+        const item = document.createElement('button');
+        item.className = 'item';
+        item.innerHTML = `
+          <div style="font-size:22px;">${u.name.split(' ')[0]}</div>
+          <div>
+            <h3>${u.name}</h3>
+            <div class="muted">${u.desc} ${u.clickBoost?`+${u.clickBoost} / click`:''} ${u.perSec?`+${u.perSec} / s`:''}</div>
+          </div>
+          <div class="pill">Cost: ${fmt(cost)}</div>
+        `;
+        item.disabled = state.score < cost;
+        item.style.opacity = item.disabled ? .7 : 1;
+        item.addEventListener('click', () => buy(u.id));
+        shopEl.appendChild(item);
+      });
+    }
+
+    // --- Gameplay ---
+    function clickGain(){
+      state.score += state.perClick;
+      spawnPop(`+${fmt(state.perClick)} ${rand(MEME_WORDS)}`);
+      renderStats();
+    }
+
+    function buy(id){
+      const u = state.upgrades.find(x => x.id === id);
+      const cost = costFor(u);
+      if (state.score < cost) return;
+      state.score -= cost;
+      u.owned++;
+      if (u.clickBoost) state.perClick += u.clickBoost;
+      if (u.perSec) state.perSecond += u.perSec;
+      renderStats();
+      renderShop();
+      save();
+    }
+
+    function tick(){
+      if (state.perSecond > 0){
+        state.score += state.perSecond;
+        renderStats();
+      }
+    }
+
+    function spawnPop(text){
+      const r = document.createElement('div');
+      r.className = 'pop';
+      r.textContent = text;
+      // position around button center with some variance
+      const rect = buttonEl.getBoundingClientRect();
+      const parent = clickArea.getBoundingClientRect();
+      const x = rect.left + rect.width/2 - parent.left + (Math.random()*50-25);
+      const y = rect.top + 10 - parent.top;
+      r.style.left = x + 'px';
+      r.style.top = y + 'px';
+      r.style.fontSize = (16 + Math.random()*10) + 'px';
+      clickArea.appendChild(r);
+      setTimeout(()=> r.remove(), 900);
+    }
+
+    function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    // --- Persistence ---
+    const KEY = 'lebron-brainrot-v1';
+    function save(){
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+    function load(){
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      try {
+        const s = JSON.parse(raw);
+        if (!s || typeof s !== 'object') return;
+        // merge to keep future fields safe
+        state.score = s.score ?? state.score;
+        state.perClick = s.perClick ?? state.perClick;
+        state.perSecond = s.perSecond ?? state.perSecond;
+        if (Array.isArray(s.upgrades)){
+          // align by id
+          state.upgrades.forEach(u => {
+            const m = s.upgrades.find(x => x.id === u.id);
+            if (m){ u.owned = m.owned ?? 0; }
+          });
+        }
+      } catch {}
+    }
+
+    // --- Controls ---
+    buttonEl.addEventListener('click', clickGain);
+    el('saveBtn').addEventListener('click', save);
+    el('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset all progress?')) return;
+      localStorage.removeItem(KEY);
+      state.score = 0; state.perClick = 1; state.perSecond = 0;
+      state.upgrades.forEach(u=> u.owned = 0);
+      renderStats(); renderShop();
+    });
+
+    // --- Init ---
+    load();
+    renderStats();
+    renderShop();
+    setInterval(tick, 1000);
+    setInterval(save, 10000);
+  </script>
+</body>
+</html>
